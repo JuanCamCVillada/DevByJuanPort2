@@ -1,0 +1,18 @@
+---
+import { publishedEntry } from "../../db";
+import Base from "../../layouts/Base.astro";
+import { db } from "../../lib/backend";
+import { day, markdown } from "../../lib/format";
+
+const entry = publishedEntry(db, Astro.params.slug!);
+if (!entry) return new Response("Not found", { status: 404 });
+---
+<Base title={`${entry.titulo} — DEVBYJUAN`} description={String(entry.descripcion)} bodyClass="entry-page">
+  <main class="entry">
+    <a class="back" href="/#bitacora">Back</a>
+    <span class="k">Log</span>
+    <h1>{entry.titulo}</h1>
+    <time datetime={String(entry.fecha)}>{day(entry.fecha!)}</time>
+    <article class="prose" set:html={markdown(String(entry.contenido))} />
+  </main>
+</Base>

@@ -1,0 +1,50 @@
+---
+// Loading screen: thin white line drawings, then the screen slides up to reveal the page.
+const shapes = {
+  cross: "M20 8v24M8 20h24",
+  ring: "M10 20a10 10 0 1 0 20 0a10 10 0 1 0-20 0",
+  globe: "M4 20a16 16 0 1 0 32 0a16 16 0 1 0-32 0M4 20a16 6 0 1 0 32 0a16 6 0 1 0-32 0M14 20a6 16 0 1 0 12 0a6 16 0 1 0-12 0",
+  arcs: "M2 38A36 36 0 0 1 38 2M14 38A24 24 0 0 1 38 14M26 38A12 12 0 0 1 38 26",
+};
+const layout = "arcs cross ring arcs cross globe cross ring ring cross globe cross arcs ring cross arcs".split(" ");
+const tiles = layout.map((name, i) => ({
+  d: shapes[name as keyof typeof shapes],
+  turn: [0, 90, 270, 180][(i % 4 > 1 ? 1 : 0) + (i > 7 ? 2 : 0)], // arcs open toward the centre
+}));
+---
+<div class="loader" id="loader" aria-hidden="true">
+  <svg>
+    <!-- the 4×4 drawing, repeated: 75px per shape -->
+    <pattern id="loader-tile" width="300" height="300" patternUnits="userSpaceOnUse">
+      {tiles.map((t, i) => (
+        <path d={t.d} transform={`translate(${(i % 4) * 75 + 15} ${Math.floor(i / 4) * 75 + 15}) scale(1.125) rotate(${t.turn} 20 20)`} />
+      ))}
+    </pattern>
+    <rect width="100%" height="100%" fill="url(#loader-tile)" />
+  </svg>
+</div>
+<noscript><style>.loader{display:none}</style></noscript>
+
+<style>
+  .loader{position:fixed;inset:0;z-index:90;background:#01011D;
+    transition:transform .65s cubic-bezier(.75,0,.2,1),visibility 0s .65s}
+  .loader.done{transform:translateY(-101%);visibility:hidden}
+  .loader{overflow:hidden}
+  /* one tile (300px) bigger on the left and bottom, so moving exactly one tile loops with no seam */
+  .loader svg{position:absolute;left:-300px;top:0;width:calc(100% + 300px);height:calc(100% + 300px);animation:drift 4s linear infinite}
+  @keyframes drift{to{transform:translate(300px,-300px)}}
+  .loader path{fill:none;stroke:#F8F3F0;stroke-width:1;opacity:.75}
+  @media (prefers-reduced-motion: reduce){
+    .loader svg{animation:none}
+    .loader{transition:opacity .3s,visibility 0s .3s}
+    .loader.done{transform:none;opacity:0}
+  }
+</style>
+
+<script>
+  // stays long enough to be seen, and never longer than 5 s if something fails to load
+  const done = () => document.getElementById("loader")!.classList.add("done");
+  const ready = () => setTimeout(done, Math.max(0, 900 - performance.now()));
+  if (document.readyState === "complete") ready(); else addEventListener("load", ready);
+  setTimeout(done, 5000);
+</script>

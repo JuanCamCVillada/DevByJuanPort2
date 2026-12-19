@@ -1,0 +1,15 @@
+---
+import Bitacora from "../components/Bitacora.astro";
+import Contact from "../components/Contact.astro";
+import Loader from "../components/Loader.astro";
+import Scene from "../components/Scene.astro";
+import { list } from "../db";
+import Base from "../layouts/Base.astro";
+import { db } from "../lib/backend";
+---
+<Base title="DEVBYJUAN — Portfolio">
+  <Loader />
+  <Scene projects={list(db, "proyectos", { drafts: false })} />
+  <Bitacora entries={list(db, "bitacora", { drafts: false })} />
+  <Contact />
+</Base>

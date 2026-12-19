@@ -1,0 +1,19 @@
+{
+  "name": "devbyjuan-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun scripts/check-env.ts && bun --bun astro dev",
+    "build": "bun --bun astro build",
+    "start": "bun scripts/check-env.ts && NODE_ENV=production bun dist/server/entry.mjs",
+    "test": "bun run build && bun test",
+    "hash": "bun scripts/hash.ts",
+    "backup": "bun scripts/backup.ts"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.1",
+    "astro": "^7.5.2",
+    "hono": "^5.0.3",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,33 @@
+---
+import type { Row } from "../db";
+import Poster from "./Poster.astro";
+import ProjectCards from "./ProjectCards.astro";
+
+const { projects } = Astro.props as { projects: Row[] };
+---
+<section class="scene" id="inicio">
+  <div class="sticky">
+    <Poster />
+    <div class="layer" id="layer">
+      <div class="glow" id="glow"><div class="aura-core"></div><div class="aura-rays"></div><div class="aura-rays r2"></div><div class="aura-haze"></div></div>
+      <div class="glow ring" id="ring" hidden></div>
+      <div class="cards" id="cards"><ProjectCards projects={projects} /></div>
+      <div class="folder" id="folder" role="button" aria-label="See projects">
+        <img alt="" src="/assets/mano.webp">
+        <p class="folder-text">Projects</p>
+      </div>
+    </div>
+    <div class="ui" id="ui">
+    <div class="label" id="label"><span>Projects</span><b>What I build</b><span id="count">{String(projects.length).padStart(2, "0")}</span></div>
+    <div class="ctrl" id="ctrl">
+      <button id="prev" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="dots" id="dots"></div>
+      <button id="next" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  </div>
+</section>
+
+<script>
+  import "../scripts/landing.js";
+</script>

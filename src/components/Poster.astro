@@ -1,0 +1,49 @@
+---
+import HeroArt from "./HeroArt.astro";
+
+const year = new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone: "America/Bogota" }).format(new Date());
+---
+<div class="poster-wrap" id="posterWrap"><article class="poster" aria-label="DEVBYJUAN poster"><div class="poster-bg" id="posterBg"></div>
+  <div class="wrap">
+
+    <div class="upper" id="upper"><header class="top">
+      <span>JUAN DEV’s Portfolio – {year}</span>
+      <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
+        <path id="wave" fill="none" stroke="#DDE2F6" stroke-opacity=".65" stroke-width="1"
+          d="M0 20 H140 L146 18 L150 23 L154 14 L158 27 L162 9 L166 31 L170 5 L174 35 L178 8 L182 33 L186 2 L190 38 L194 6 L198 34 L202 11 L206 29 L210 15 L214 25 L218 18 L222 22 L226 19 L232 21 L238 20 H400"/>
+      </svg>
+      <span>MEDELLÍN, CO</span>
+    </header>
+
+    <h1 class="title"><span>JUAN CAMILO</span> <span>C VILLADA</span></h1>
+
+    <div class="sub"><span>Systems Engineer</span><span>I am innately a builder.</span></div>
+
+    <section class="panel"><HeroArt /></section>
+
+
+    </div>
+
+    <section class="bottom">
+      <div class="hand"><img alt="Mano sosteniendo una carpeta" src="/assets/mano.webp"></div>
+      <div class="note">
+        <span>About me</span>
+        <p>Every complex system that works began as a simple one that worked. Mine started at 16, with PHP and MySQL. Then life got busy with work and classes, so I coded at night. That was the trade-off: moving slower, but never stopping. Today I coordinate systems at Mediabros, teach at DEVBYJUAN and build at Wantalyze. There is no final architecture, only the next version, because there is always room to improve.</p>
+      </div>
+
+
+
+      <aside class="side">
+        <div class="scale" aria-hidden="true">
+          <div style="background:#F8F3F0"></div><div style="background:#DDE2F6"></div>
+          <div style="background:#0D34E9"></div><div style="background:#1A43BF"></div>
+          <div style="background:#014BAA"></div><div style="background:#123499"></div>
+          <div style="background:#0A0BA4"></div><div style="background:#0A2472"></div>
+          <div style="background:#051650"></div><div style="background:#00072D"></div>
+          <div style="background:#01011D;outline:.1cqw solid #2a2d45"></div>
+        </div>
+      </aside>
+    </section>
+
+  </div>
+</article></div>
