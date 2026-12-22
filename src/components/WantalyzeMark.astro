@@ -1,0 +1,14 @@
+---
+// Official Wantalyze W-cube isotype (principal colours, for light backgrounds). Do not redraw.
+const { class: cls } = Astro.props;
+const parts = [
+  ["0,-94 69.3,-54 0,-14 -69.3,-54", "#00B5F8"],
+  ["-86.6,-50 -63.2,-36.5 -63.2,63.5 -86.6,50", "#00569E"],
+  ["-63.2,63.5 0,14 0,49.3 -37.2,78.5", "#111827"],
+  ["63.2,63.5 0,14 0,49.3 37.2,78.5", "#00569E"],
+  ["86.6,-50 63.2,-36.5 63.2,63.5 86.6,50", "#111827"],
+];
+---
+<svg class:list={["wz", cls]} viewBox="-100 -108 200 200" aria-hidden="true">
+  {parts.map(([points, color]) => <polygon points={points} fill={color} stroke={color} style="stroke-width:3.5;stroke-linejoin:round" />)}
+</svg>

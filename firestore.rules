@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // The owner is whoever has a document at admins/{their Google email}. It is created in the console;
+    // no client can read or write that collection, so the address never lives in this public repo.
+    function admin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && exists(/databases/$(db)/documents/admins/$(request.auth.token.email));
+    }
+
+    function url(v) {
+      return v is string && v.size() <= 2000 && v.matches('https?://.+');
+    }
+
+    function valid(d) {
+      return d.keys().hasOnly(['titulo', 'descripcion', 'enlace', 'imagen', 'publicado', 'creado'])
+        && d.keys().hasAll(['titulo', 'descripcion', 'enlace', 'imagen', 'publicado', 'creado'])
+        && d.titulo is string && d.titulo.size() > 0 && d.titulo.size() <= 200
+        && d.descripcion is string && d.descripcion.size() > 0 && d.descripcion.size() <= 500
+        && url(d.enlace) && url(d.imagen)
+        && d.publicado is bool && d.creado is int;
+    }
+
+    match /projects/{id} {
+      allow read: if resource.data.publicado == true || admin();
+      allow create, update: if admin() && valid(request.resource.data);
+      allow delete: if admin();
+    }
+  }
+}

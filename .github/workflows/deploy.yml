@@ -1,0 +1,25 @@
+# Rebuilds the site with the current projects and publishes it.
+# Needs the repository secret FIREBASE_SERVICE_ACCOUNT.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 10 * * *" # daily, 05:17 in Medellín
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: devbyjuan-port-cdd1
+          channelId: live

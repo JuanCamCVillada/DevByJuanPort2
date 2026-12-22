@@ -1,12 +1,8 @@
-import node from "@astrojs/node";
 import { defineConfig } from "astro/config";
 
+// Static site for Firebase Hosting; data lives in Firestore and the browser talks to it directly.
 export default defineConfig({
-  output: "server",
-  adapter: node({ mode: "standalone" }),
-  // the panel already checks the origin (Hono csrf), so Astro's own check is off
-  security: { checkOrigin: false },
+  site: "https://juanvillada.dev",
   devToolbar: { enabled: false },
   server: { port: 3000 },
-  vite: { ssr: { external: ["bun:sqlite"] }, build: { rollupOptions: { external: [/^bun:/] } } },
 });

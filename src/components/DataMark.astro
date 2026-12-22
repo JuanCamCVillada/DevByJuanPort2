@@ -1,0 +1,10 @@
+---
+// datadiseño: pixel bar chart, one square per block, menta → cian → azul.
+const { class: cls } = Astro.props;
+const bars = [[2, "#00FF95"], [3, "#00D2FF"], [4, "#00D2FF"], [5, "#017AFF"]] as const;
+---
+<svg class:list={["px", cls]} viewBox="0 0 48 48" aria-hidden="true">
+  {bars.map(([n, color], x) => Array.from({ length: n }, (_, y) => (
+    <rect x={4 + x * 11} y={38 - y * 8.5} width="8" height="7" fill={color} style={`stroke:#000;stroke-width:1.4;--d:${(x + y) * 70}ms`} />
+  )))}
+</svg>

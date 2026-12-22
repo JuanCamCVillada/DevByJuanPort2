@@ -1,0 +1,62 @@
+---
+// Facts from the 2027 CV. Change them there first, then here.
+const jobs = [
+  { role: "Systems Engineer & Systems Coordinator", place: "Media Bros · software startup", when: "June 2024 – Present", points: [
+    "I coordinate the systems area and work full stack: requirements, architecture, UI, development, code review and deployment.",
+    "NEXXACOUNT, SaaS invoicing for small businesses: defined the architecture with the team, including an MCP server with 22 tools that let AI assistants issue invoices and record payments.",
+    "We compared one database per company with a shared PostgreSQL schema, and chose the shared one with Row-Level Security to lower server costs.",
+    "PRICO, price comparison app: built the first React Native MVP in one day, running on a phone.",
+  ] },
+  { role: "Programming Fundamentals Instructor", place: "Estud-IA, Nodo EAFIT · Medellín City Hall program", when: "November – December 2026", points: [
+    "Taught groups of 25 to 30 people, explaining technical concepts to complete beginners.",
+  ] },
+  { role: "Frontend / UX Developer (Freelance)", place: "Multi-tenant SaaS platform", when: "January – March 2026", points: [
+    "Built React components and integrated them with REST APIs, with pull requests and code review.",
+  ] },
+];
+const skills = [
+  ["Languages", "Python, TypeScript, JavaScript, PHP, Dart, SQL"],
+  ["AI", "LLMs, AI agents, Model Context Protocol, embeddings, knowledge graphs"],
+  ["Web and mobile", "FastAPI, Node.js, React, React Native, Flutter, Astro"],
+  ["Data and cloud", "PostgreSQL, MySQL, Redis, AWS, Docker, Terraform, CI/CD"],
+  ["Quality and security", "pytest, Vitest, OWASP Top 10, OWASP LLM Top 10"],
+  ["Spoken", "Spanish (native), English (B2)"],
+];
+---
+<section class="xp" id="experience" aria-labelledby="experience-title">
+  <span class="k">Experience</span>
+  <h2 id="experience-title">Where I have worked</h2>
+  <p><a class="cv" href="/Juan-Camilo-Correa-Villada-CV.pdf" download>Download CV (PDF)</a></p>
+  <ol>
+    {jobs.map((j) => (
+      <li>
+        <div><h3>{j.role}</h3><p>{j.place}</p><p class="when">{j.when}</p></div>
+        <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+      </li>
+    ))}
+  </ol>
+  <dl>
+    {skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+  </dl>
+</section>
+
+<style>
+  .xp{position:relative;z-index:6;background:var(--void);color:var(--lavender);padding:14vh 6vw;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;font:500 16px/1.55 var(--sans)}
+  .xp>*{width:100%;max-width:1100px;margin-inline:auto}
+  .k{font:700 12px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:rgba(221,226,246,.75)}
+  h2{font:900 clamp(36px,5vw,72px)/.95 var(--sans);letter-spacing:-.045em;color:var(--cream)}
+  ol,ul{list-style:none;padding:0;margin-block:0}
+  ol{display:grid;margin-top:16px}
+  ol>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px 48px;padding:32px 0;border-top:1.5px solid var(--royal)}
+  h3{font:800 20px/1.25 var(--sans);color:var(--cream);margin:0 0 6px}
+  p{margin:0}
+  .when{font:700 12px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+  ul{display:grid;gap:10px;align-content:start}
+  dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px 48px;margin-block:0;padding-top:32px;border-top:1.5px solid var(--royal)}
+  dt{font:700 12px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cream)}
+  dd{margin:4px 0 0}
+  .cv{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--royal);color:var(--cream);font:700 15px/1 var(--sans);text-decoration:none}
+  .cv:hover{background:var(--electric)}
+  .cv:focus-visible{outline:3px solid var(--lavender);outline-offset:3px}
+  @media (max-width:860px){.xp{padding:10vh 7vw}ol>li{grid-template-columns:minmax(0,1fr)}}
+</style>

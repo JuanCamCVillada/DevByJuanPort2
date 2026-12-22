@@ -1,0 +1,29 @@
+---
+import { links, linkAttrs } from "../lib/profile";
+
+const year = new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone: "America/Bogota" }).format(new Date());
+const social = links.filter((l) => l.name !== "Email");
+---
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <b><img src="/favicon.svg" alt="" width="40" height="40" />DEVBYJUAN</b>
+      <span>Full Stack &amp; AI Engineer · Medellín, Colombia</span>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#inicio">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#interests">Interests</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <ul class="foot-social">
+      {social.map((l) => (
+        <li><a href={l.href} aria-label={l.name} {...linkAttrs(l.href)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={l.icon} /></svg></a></li>
+      ))}
+    </ul>
+  </div>
+  <div class="foot-bottom">
+    <span>© {year} Juan Camilo Correa Villada. All rights reserved.</span>
+    <a href="#inicio">Back to top ↑</a>
+  </div>
+</footer>

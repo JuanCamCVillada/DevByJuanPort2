@@ -1,19 +1,25 @@
 ---
-import type { Row } from "../db";
+import { fetchProjects, type Project } from "../lib/projects";
 
-const { projects } = Astro.props as { projects: Row[] };
-// the folder animation needs three cards, so "coming soon" ones fill the gap
-const soon = Array.from({ length: Math.max(0, 3 - projects.length) }, (_, i) => projects.length + i + 1);
+// Written into the HTML so crawlers that skip JavaScript see the projects.
+// A failed read stops a production build: better keep the last deploy than publish empty cards.
+let projects: Project[] = [];
+try {
+  projects = await fetchProjects(10000);
+} catch (e) {
+  if (import.meta.env.PROD) throw e;
+  console.warn("Projects unavailable:", e);
+}
 ---
-{projects.map((p, i) => (
-  <a class="pcard" href={p.enlace} target="_blank" rel="noopener" draggable="false">
-    <div class="art"><img src={p.imagen} alt="" draggable="false" /><span class="num">{String(i + 1).padStart(2, "0")}</span></div>
-    <div class="body"><h3>{p.titulo}</h3><p>{p.descripcion}</p></div>
+{projects.map((p) => (
+  <a class="pcard" href={p.enlace} target="_blank" rel="noopener noreferrer" draggable="false">
+    <div class="art"><img src={p.imagen} alt="" draggable="false" /></div>
+    <div class="body"><div class="txt"><h3>{p.titulo}</h3><p>{p.descripcion}</p></div></div>
   </a>
 ))}
-{soon.map((n) => (
+{Array.from({ length: Math.max(0, 3 - projects.length) }, () => (
   <div class="pcard">
-    <div class="art"><span class="num">{String(n).padStart(2, "0")}</span></div>
-    <div class="body"><h3>Soon</h3><p>A new project goes here.</p></div>
+    <div class="art"></div>
+    <div class="body"><div class="txt"><h3>Soon</h3><p>A new project goes here.</p></div></div>
   </div>
 ))}

@@ -1,0 +1,12 @@
+---
+// Juan Dev mark: brand-blue block, cream </>, and the four-dot corners of the poster.
+const { class: cls } = Astro.props;
+---
+<svg class:list={["dev", cls]} viewBox="0 0 48 48" aria-hidden="true">
+  <rect x="3" y="3" width="42" height="42" rx="9" fill="#2440D6" />
+  {[[10, 10], [38, 10], [10, 38], [38, 38]].map(([x, y]) => <circle cx={x} cy={y} r="1.8" fill="#F2EEE3" />)}
+  <g fill="none" style="stroke:#F2EEE3;stroke-width:3;stroke-linecap:round;stroke-linejoin:round">
+    <path d="m17 18-7 6 7 6M31 18l7 6-7 6" />
+    <path class="cur" d="m26.5 15-5 18" />
+  </g>
+</svg>

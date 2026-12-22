@@ -1,0 +1,136 @@
+---
+import { links, linkAttrs } from "../lib/profile";
+import GlobeMark from "./GlobeMark.astro";
+import DevMark from "./DevMark.astro";
+import SecurityMark from "./SecurityMark.astro";
+import DataMark from "./DataMark.astro";
+import WantalyzeMark from "./WantalyzeMark.astro";
+
+// Cutting-mat section: one interest at a time on a cut sheet, chosen from a macOS-style dock.
+const social = links.filter((l) => l.name !== "Email");
+const items = [
+  { id: "development", label: "Development", idx: "01 / Development",
+    text: "Full-stack products from requirements to production, with cost as a design constraint: a large model only where it earns its price.",
+    chips: ["Full stack", "Applied AI", "Token cost"] },
+  { id: "cybersecurity", label: "Cybersecurity", idx: "02 / Cybersecurity",
+    text: "I design for failure: validate at every boundary, grant the least access, and set limits so one bad request can’t take down the rest.",
+    chips: ["OWASP", "Least privilege", "Limits & alerts"] },
+  { id: "data", label: "Data Analysis", idx: "03 / Data Analysis",
+    text: "I’m currently deepening in data analysis with Python, SQL and MySQL, following each data point to the decision it enables.",
+    chips: ["Pipelines", "Data modeling", "Decisions"] },
+  { id: "social", label: "Social media", idx: "04 / Social media",
+    text: "I share what I build and what I learn as I go: short videos, code and notes.", social: true },
+  { id: "wantalyze", label: "Wantalyze", idx: "05 / Lab", main: true,
+    text: "My lab and playground in Medellín, where I experiment with AI. We test on our own products, never on a client’s project." },
+];
+---
+<section class="mat" id="interests" aria-labelledby="interests-title">
+  <div class="mat-head">
+    <span class="k">Interests</span>
+    <h2 id="interests-title">Where my attention goes</h2>
+    <p>Pick one from the dock.</p>
+  </div>
+
+  <div class="sheet-wrap">
+    <button type="button" class="arrow arr-prev" aria-label="Previous interest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+    <button type="button" class="arrow arr-next" aria-label="Next interest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+    {items.map((it, n) => (
+      <article class:list={["sheet", { main: it.main }]} id={`panel-${it.id}`} role="tabpanel" aria-labelledby={`tab-${it.id}`} hidden={n > 0}>
+        {(it.id === "data" || it.id === "cybersecurity") && <div class="win" aria-hidden="true"><i></i><i></i><i></i><span>{it.id === "data" ? "data.app" : "root@devbyjuan: ~"}</span></div>}
+        {it.main ? <WantalyzeMark class="ico" /> : it.id === "data" ? <DataMark class="ico" /> : it.id === "cybersecurity" ? <SecurityMark class="ico" /> : it.id === "development" ? <DevMark class="ico" /> : it.social ? <span class="ico avatar"><img src="/juan-social.webp" alt="Juan Camilo smiling behind a laptop" width="400" height="400" loading="lazy" /></span> : <svg class="ico" viewBox="0 0 48 48" aria-hidden="true">{it.icon!.split(/(?=M)/).map((d) => <path d={d} pathLength="1" />)}</svg>}
+        {it.id === "development" && (
+          <>
+            <div class="band" aria-hidden="true"><span>JUAN DEV</span><svg viewBox="0 0 120 20" preserveAspectRatio="none"><path d="M0 10h40l4-6 5 13 5-15 5 12 4-4h57" /></svg><span>SYS.01</span></div>
+            <svg class="globe" viewBox="-52 -52 104 104" aria-hidden="true">
+              <circle r="50" />
+              {[-30, 0, 30].map((y) => <path d={`M${-Math.sqrt(2500 - y * y)} ${y}H${Math.sqrt(2500 - y * y)}`} />)}
+              {[0, 1, 2, 3].map((n) => <ellipse class="m" rx="50" ry="50" style={`animation-delay:${-n * 0.5}s`} />)}
+            </svg>
+          </>
+        )}
+        <div class="sheet-body">
+          <span class="idx">{it.idx}</span>
+          <h3>{it.label}</h3>
+          {it.social && <span class="handle">DevByJuan</span>}
+          <p>{it.text}</p>
+          {it.main && <p class="method">Want it. Analyze it. Build it.</p>}
+          {it.main && (
+            <a class="cta" href="https://wantalyze.com" target="_blank" rel="noopener noreferrer">Visit wantalyze.com<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg></a>
+          )}
+          {it.id === "development" && <code class="spec" aria-hidden="true">MODEL: “BUILDER” · STACK: TS / PYTHON / FLUTTER</code>}
+          {it.id === "cybersecurity" && <code class="query" aria-hidden="true">$ audit --owasp --least-privilege</code>}
+          {it.id === "data" && <code class="query" aria-hidden="true">SELECT decision FROM data;</code>}
+          {it.chips && <ul class="chips">{it.chips.map((c) => <li>{c}</li>)}</ul>}
+          {it.social && (
+            <ul class="social">
+              {social.map((l) => (
+                <li><a href={l.href} {...linkAttrs(l.href)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={l.icon} /></svg>{l.name}</a></li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="dock-slot">
+  <div class="dock" role="tablist" aria-label="Interests">
+    {items.map((it, n) => (
+      <button type="button" class:list={["dk", { main: it.main }]} role="tab" id={`tab-${it.id}`} aria-controls={`panel-${it.id}`}
+        aria-selected={n === 0 ? "true" : "false"} tabindex={n === 0 ? 0 : -1}>
+        <span class="lbl">{it.label}</span>
+        <span class="tile">{it.main ? <WantalyzeMark /> : it.id === "data" ? <DataMark /> : it.id === "cybersecurity" ? <SecurityMark /> : it.id === "development" ? <DevMark /> : it.social ? <GlobeMark /> : <svg viewBox="0 0 48 48" aria-hidden="true"><path d={it.icon} /></svg>}</span>
+        <i aria-hidden="true"></i>
+      </button>
+    ))}
+  </div>
+  </div>
+  <noscript><style>#interests .sheet[hidden]{visibility:visible}#interests .sheet{grid-area:auto}#interests .dock,#interests .arrow{display:none}</style></noscript>
+</section>
+
+<script>
+  const root = document.getElementById("interests")!;
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('.dock [role="tab"]')];
+  const panels = [...root.querySelectorAll<HTMLElement>(".sheet")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0;
+
+  function select(n: number, focus = false) {
+    current = n;
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === n)); t.tabIndex = k === n ? 0 : -1; });
+    panels.forEach((p, k) => { p.hidden = k !== n; });
+    if (focus) tabs[n]!.focus();
+  }
+  // typing starts when the section is on screen, not while it is still below the fold
+  new IntersectionObserver(([e], o) => { if (e?.isIntersecting) { root.classList.add("seen"); o.disconnect(); } }, { threshold: 0.35 }).observe(root);
+
+  tabs.forEach((t, n) => t.addEventListener("click", () => select(n)));
+  const step = (d: number) => select((current + d + tabs.length) % tabs.length);
+  root.querySelector(".arrow.arr-prev")!.addEventListener("click", () => step(-1));
+  root.querySelector(".arrow.arr-next")!.addEventListener("click", () => step(1));
+  root.querySelector(".dock")!.addEventListener("keydown", (ev) => {
+    const k = (ev as KeyboardEvent).key;
+    const to = k === "ArrowRight" ? (current + 1) % tabs.length : k === "ArrowLeft" ? (current + tabs.length - 1) % tabs.length
+      : k === "Home" ? 0 : k === "End" ? tabs.length - 1 : -1;
+    if (to >= 0) { ev.preventDefault(); select(to, true); }
+  });
+
+  // macOS-style magnification: distance is measured against the resting layout, so growing neighbours
+  // do not feed back into the scale (no jitter) while the dock itself widens and pushes them aside
+  const dock = root.querySelector<HTMLElement>(".dock")!;
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduced) {
+    // the dock is centred, so its resting left edge never moves while hovering: measure once on enter
+    let rest: number[] = [], restLeft = 0;
+    const measure = () => {
+      restLeft = dock.getBoundingClientRect().left;
+      rest = tabs.map((t) => { const r = t.getBoundingClientRect(); return r.left - restLeft + r.width / 2; });
+    };
+    dock.addEventListener("pointerenter", measure);
+    dock.addEventListener("pointermove", (e) => {
+      if (!rest.length) measure();
+      const x = e.clientX - restLeft;
+      tabs.forEach((t, k) => t.style.setProperty("--s", String(1 + 0.6 * Math.max(0, 1 - Math.abs(x - rest[k]!) / 130) ** 2)));
+    });
+    dock.addEventListener("pointerleave", () => { rest = []; tabs.forEach((t) => t.style.removeProperty("--s")); });
+  }
+</script>

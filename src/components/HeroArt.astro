@@ -5,7 +5,7 @@ import sphere from "../../assets/svg/01_wireframe_caja2.svg?raw";
 import mesh from "../../assets/svg/09_url_terreno3.svg?raw";
 import ground from "../../assets/svg/09_url_terreno.svg?raw";
 import barcode from "../../assets/svg/10_codigo_barras.svg?raw";
-import { links, linkAttrs, specs } from "../lib/profile";
+import { links, linkAttrs } from "../lib/profile";
 
 const BLUE = "#2440D6"; // the blue already painted into the portrait
 const CREAM = "#F2EEE3";
@@ -18,12 +18,16 @@ function piece(svg: string, x: number, y: number, width: number, height: number,
   }).replaceAll('"#fff"', `"${color}"`);
 }
 const story = [
-  "I let it grow, and now everything I build starts there, in the silent",
+  "I let it grow, and now",
+  "everything I build starts",
+  "there, in the silent",
   "structure that holds every line.",
-  "The limits of my language mean the limits of my world.",
+  "The limits of my language",
+  "mean the limits of my world.",
+  "— Wittgenstein",
 ];
 ---
-<svg class="hero" viewBox="0 0 1500 1073" role="group" aria-label="Portrait of Juan on the DEVBYJUAN poster">
+<svg class="hero" viewBox="0 0 1500 1073" preserveAspectRatio="xMidYMin slice" role="group" aria-label="Portrait of Juan on the DEVBYJUAN poster">
   <clipPath id="portrait-clip"><rect x="14" y="14" width="1078" height="1045" rx="10" /></clipPath>
   <rect width="1500" height="1073" fill="#EDEAE3" />
   <image href="/assets/foto.webp" x="14" y="14" width="1078" height="1045" clip-path="url(#portrait-clip)" />
@@ -40,22 +44,18 @@ const story = [
 
 
 
-  <g fill={CREAM} style="font:13px var(--mono)">
-    {specs.map(([label, value], i) => (
-      <text x="1122" y={342 + i * 19}><tspan font-weight="700">{label}</tspan> {value}</text>
-    ))}
-  </g>
 
-  <Fragment set:html={piece(mesh, 1108, 432, 378, 90)} />
-  <rect x="1108" y="432" width="378" height="90" fill="none" stroke={CREAM} stroke-width="1.6" />
+  <Fragment set:html={piece(mesh, 1108, 320, 378, 90)} />
+  <rect x="1108" y="320" width="378" height="90" fill="none" stroke={CREAM} stroke-width="1.6" />
 
   <g fill={CREAM}>
     {links.map(({ name, href, icon }, i) => {
-      const x = 1108 + (i % 2) * 188.5, y = 522 + Math.floor(i / 2) * 99.5;
+      const x = 1108 + (i % 2) * 188.5, y = 410 + Math.floor(i / 2) * 106;
       return (
-        <a href={href} aria-label={name} {...linkAttrs(href)}>
-          <rect x={x} y={y} width="188.5" height="99.5" fill="transparent" />
-          <svg x={x + 64} y={y + 20} width="60" height="60" viewBox="0 0 24 24"><path d={icon} /></svg>
+        <a class="social-tile" href={href} aria-label={name} {...linkAttrs(href)}>
+          <rect x={x + 8} y={y + 7} width="172.5" height="92" rx="16"
+            fill="transparent" />
+          <svg x={x + 64} y={y + 23} width="60" height="60" viewBox="0 0 24 24"><path d={icon} /></svg>
         </a>
       );
     })}
@@ -63,11 +63,15 @@ const story = [
 
 
 
-  <g fill={CREAM} style="font:11px var(--sans)">
-    {story.map((line, i) => <text x="1106" y={835 + i * 15.5}>{line}</text>)}
+  <g class="story" fill={CREAM} style="font:500 20px var(--sans)">
+    {story.map((line, i) => <text x="1124" y={736 + i * 23}>{line}</text>)}
   </g>
 
-  <Fragment set:html={piece(ground, 1108, 886, 378, 162)} />
-  <rect x="1108" y="886" width="378" height="163" fill="none" stroke={CREAM} stroke-width="1.6" />
-  <Fragment set:html={piece(barcode, 1108, 1052, 378, 8, "none", BLUE)} />
+  <!-- celular: sin la malla de abajo y con la imagen recortada ahí (ver global.css) -->
+  <g class="not-phone">
+    <Fragment set:html={piece(ground, 1108, 886, 378, 162)} />
+    <rect x="1108" y="886" width="378" height="163" fill="none" stroke={CREAM} stroke-width="1.6" />
+    <Fragment set:html={piece(barcode, 1108, 1052, 378, 8, "none", BLUE)} />
+  </g>
+  <g class="only-phone"><Fragment set:html={piece(barcode, 1108, 900, 378, 8, "none", BLUE)} /></g>
 </svg>

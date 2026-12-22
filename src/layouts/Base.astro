@@ -1,7 +1,25 @@
 ---
 import "../styles/global.css";
+import { links } from "../lib/profile";
 
 const { title, description, bodyClass } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL("/og.jpg", Astro.site).href;
+const person = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: "Juan Camilo Correa Villada",
+    alternateName: ["Juan Camilo C Villada", "DevByJuan"],
+    jobTitle: "Full Stack & AI Engineer",
+    description,
+    url,
+    image,
+    address: { "@type": "PostalAddress", addressLocality: "Medellín", addressCountry: "CO" },
+    sameAs: links.map((l) => l.href).filter((href) => href.startsWith("https://")),
+  },
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -9,7 +27,22 @@ const { title, description, bodyClass } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <meta name="description" content={description} />
+    <meta name="author" content="Juan Camilo Correa Villada" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#2440D6" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="DevByJuan" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portrait of Juan Camilo Correa Villada" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person).replaceAll("<", "\\u003c")} />
   </head>
   <body class={bodyClass}>
     <slot />

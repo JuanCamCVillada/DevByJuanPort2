@@ -23,7 +23,7 @@ function cols(vw){ return vw<640?1:vw<1000?2:3; }
 
 // geometría base medida una sola vez (sin leer el DOM en cada cuadro)
 const sticky=document.querySelector('.sticky'), upperEl=document.getElementById('upper');
-const bottomEl=posterEl.querySelector('.bottom'), sideEl=posterEl.querySelector('.side'), noteEl=posterEl.querySelector('.note'), posterBg=document.getElementById('posterBg');
+const bottomEl=posterEl.querySelector('.bottom'), noteEl=posterEl.querySelector('.note'), posterBg=document.getElementById('posterBg');
 let G=null;
 const deskMQ=matchMedia('(min-width:1024px) and (min-aspect-ratio:5/4)');
 function measure(){
@@ -31,29 +31,30 @@ function measure(){
   // escritorio: tres líneas guía. Arriba: carpeta y adornos. Media: base de la carpeta.
   // El rótulo y el párrafo arrancan arriba; abajo, base del retrato y de los adornos.
   posterImg.style.bottom='';
-  for(const el of [sideEl,noteEl]) el.style.left=el.style.top=el.style.bottom=el.style.width=el.style.height='';
+  for(const el of [noteEl]) el.style.left=el.style.top=el.style.bottom=el.style.width=el.style.height='';
   if(deskMQ.matches){
     const col=posterEl.querySelector('.top').getBoundingClientRect(), pan=posterEl.querySelector('.panel').getBoundingClientRect();
-    const br=bottomEl.getBoundingClientRect(), left=col.right-br.left-sideEl.offsetWidth;
-    sideEl.style.left=left+'px';
-    noteEl.style.width=Math.max(0,left-noteEl.offsetLeft-20)+'px';
+    const br=bottomEl.getBoundingClientRect(), left=col.right-br.left;
     const noteH=noteEl.offsetHeight;
     const ir=posterImg.getBoundingClientRect(), folderH=(FY1-FY0)*ir.height;
     const subB=posterEl.querySelector('.sub').getBoundingClientRect().bottom;
     // la carpeta sube o baja para dejar justo el alto del texto, sin pisar el subtítulo
-    const gap=posterEl.offsetHeight*.075;           // aire bajo el subtítulo, proporcional a la composición
-    const top=Math.max(subB+gap, pan.bottom-noteH-folderH), base=Math.max(pan.bottom, top+noteH);
+    const gap=Math.min(32,Math.max(16,innerWidth*.02));
+    const top=subB+gap;
     const cur=parseFloat(getComputedStyle(posterImg).bottom)||0;
     posterImg.style.bottom=(cur-(top-(ir.top+FY0*ir.height)))+'px';
-    sideEl.style.bottom=noteEl.style.bottom='auto';
-    sideEl.style.top=(top-br.top)+'px'; sideEl.style.height=(base-top)+'px';
+    noteEl.style.bottom='auto';
     noteEl.style.top=(top-br.top)+'px';   // el título arranca a la altura de la carpeta y los adornos
   }
   const st=sticky.getBoundingClientRect(), r=posterImg.getBoundingClientRect(), u=upperEl.getBoundingClientRect();
-  G={l:r.left-st.left, t:r.top-st.top, w:r.width, h:r.height, ub:u.bottom-st.top};
+  const mobile=matchMedia('(max-width:599px)').matches;
+  const folderW=Math.min(260,innerWidth*(mobile?.30:.42));
+  const folderH=folderW*(r.height/r.width);
+  G={l:mobile?innerWidth*.16:0, t:mobile?noteEl.getBoundingClientRect().bottom-st.top+24:st.height-folderH*.24, w:folderW, h:folderH, ub:u.bottom-st.top};
+  if(matchMedia('(max-width:599px)').matches) G.l=-2;   // celular: el corte del brazo queda fuera, en el borde izquierdo
   folder.style.width=G.w+'px';
 }
-let lastCW=0,lastCH=0;
+let lastCW=0,lastCH=0,BODY=170,cardW=0;
 var frame=function(){
   if(!G) measure();
   const vw=innerWidth, vh=innerHeight, p=P, n=cards.length;
@@ -63,7 +64,7 @@ var frame=function(){
   const up=ease(seg(p,.10,.30));
   upperEl.style.transform=`translate3d(0,${(-up*(G.ub+40)).toFixed(2)}px,0)`;
   upperEl.style.opacity=(1-up).toFixed(3);
-  sideEl.style.opacity=noteEl.style.opacity=(1-up).toFixed(3);
+  noteEl.style.opacity=(1-up).toFixed(3);
   posterBg.style.opacity=(1-up).toFixed(3);
   const lift=Math.max(0, G.t+G.h-vh+vh*.04, G.t+G.h/2-vh*.5);
   const ly=-up*lift;
@@ -89,12 +90,23 @@ var frame=function(){
 
 
   // tamaño final legible; al salir miden lo mismo que la carpeta (s0) y crecen cuando la mano se va
-  const ratio=fH/fW;
-  let cwF=vw<640?Math.min(vw*.72,340):Math.min(360,(vw*.84)/3.25);
-  if(cwF*ratio>vh*.5) cwF=vh*.5/ratio;
-  cwF=Math.max(cwF,fW); const chF=cwF*ratio;
-  const s0=fW/cwF;
-  if(cwF!==lastCW){cards.forEach(el=>{el.style.width=cwF+'px';el.style.height=chF+'px';}); lastCW=cwF;}
+  // misma card que el panel: imagen 4:5 completa arriba, texto debajo; toda la card es el enlace
+  const hMax=Math.min(vh*.76,2*(vh*.47-70));              // sin chocar con las flechas de abajo
+  const key=vw+'|'+vh;
+  if(lastCW!==key){
+    const bodies=cards.map(el=>el.querySelector('.body'));
+    const max=vw<640?Math.min(vw*.78,340):380;
+    const textHeight=w=>{cards.forEach(el=>{el.style.width=w+'px';}); bodies.forEach(b=>{b.style.minHeight='';}); return Math.max(...bodies.map(b=>b.offsetHeight));};
+    cardW=max;
+    for(let i=0;i<3;i++) cardW=Math.max(240,Math.min(max,(hMax-textHeight(cardW)+15)/1.25));
+    BODY=textHeight(cardW);
+    bodies.forEach(b=>{b.style.minHeight=BODY+'px';});     // todas las cards iguales
+    lastCH=Math.min(cardW*1.25-15+BODY,Math.max(hMax,BODY+160));  // -15: imagen 4:5 enmarcada 10px; si no cabe, cede la imagen, nunca el texto
+    cards.forEach(el=>{el.style.height=lastCH+'px';}); lastCW=key;
+  }
+  const cwF=cardW, chF=lastCH;
+  const s0=Math.min(fW/cwF,fH/chF);                       // al salir caben justo en el tamaño de la carpeta
+  const ox=(fW-cwF*s0)/2, oy=(fH-chF*s0)/2;              // centradas respecto a ese hueco
   const gap=Math.max(16,cwF*.06);
   const C=Math.max(1,Math.min(3,n||1,Math.floor((vw*.86+gap)/(cwF+gap))));
   const x0=(vw-(C*cwF+(C-1)*gap))/2, rowY=vh*.5-chF/2+vh*.03;
@@ -111,8 +123,8 @@ var frame=function(){
       // orden de salida: primero la de la derecha (FinanceXP), luego la del medio (Creas), al final la izquierda (WAO)
       const k=i-1, a=(i===2?.30:.36), e=ease(seg(p,a,a+.14));
       const room=fR+fW*.08+2*fW*1.06<vw;                   // en pantallas angostas salen por encima de la mano
-      const rx=room? fR+fW*.08+k*(fW+fW*.06) : fL+fW*(.04+k*.14);
-      const ry=room? fT : fT-fH*(1.12+k*.0)-k*fH*.16;
+      const rx=ox+(room? fR+fW*.08+k*(fW+fW*.06) : fL+fW*(.04+k*.14));
+      const ry=oy+(room? fT : fT-fH*(1.12+k*.0)-k*fH*.16);
       x=lerp(hX,rx,e); y=lerp(hY,ry,e); sc=lerp(hs,s0,e); op=seg(p,a,a+.02);
       x=lerp(x,slot(i),grow); y=lerp(y,rowY,grow); sc=lerp(sc,1,grow);
     }else if(i===0){

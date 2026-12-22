@@ -1,0 +1,76 @@
+---
+import "../styles/admin.css";
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel · DEVBYJUAN</title>
+  </head>
+  <body>
+    <main class="auth" id="login">
+      <div class="box">
+        <span class="brand">DEVBYJUAN <span>PANEL</span></span>
+        <div><span class="eyebrow">Acceso</span><h1>Entrar</h1></div>
+        <p class="alert" role="alert" id="login-error" hidden></p>
+        <button type="button" class="btn btn-primary" id="google">Entrar con Google</button>
+      </div>
+    </main>
+
+    <div id="app" hidden>
+      <header class="top">
+        <span class="brand">DEVBYJUAN <span>PANEL</span></span>
+        <nav><a class="link" href="/" target="_blank" rel="noopener">Ver sitio</a><button type="button" class="btn btn-ghost" id="logout">Salir</button></nav>
+      </header>
+      <main class="wrap">
+        <section id="home">
+          <div class="head"><div><span class="eyebrow">Panel</span><h1>Proyectos</h1>
+            <p class="lead">Lo que publiques aparece en la landing, en la carpeta. Los borradores solo los ves tú.</p></div></div>
+          <p class="alert" role="alert" id="home-error" hidden></p>
+          <div class="grid" id="grid"><button type="button" class="card add" id="new">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>Nuevo proyecto</button></div>
+        </section>
+
+        <section id="editor" hidden>
+          <h1 id="editor-title">Nuevo proyecto</h1>
+          <div class="split">
+            <form class="fields" id="form">
+              <p class="alert" role="alert" id="form-error" hidden></p>
+              <label class="field"><span>Título</span><input name="titulo" required maxlength="60" /></label>
+              <label class="field"><span>Descripción breve (el subtítulo de la card)</span><input name="descripcion" required maxlength="160" /></label>
+              <label class="field"><span>Enlace a la web del proyecto</span><input type="url" name="enlace" required maxlength="2000" placeholder="https://" /></label>
+              <label class="field"><span>URL de la imagen</span><input type="url" name="imagen" required maxlength="2000" placeholder="https://…/imagen.jpg" />
+                <span class="hint">Mejor en proporción 4:5 (por ejemplo 1080 × 1350).</span></label>
+              <label class="check"><input type="checkbox" name="publicado" />Publicado en la landing</label>
+              <div class="row-btns"><button class="btn btn-primary" id="save">Guardar</button><button type="button" class="btn btn-ghost" id="cancel">Cancelar</button></div>
+            </form>
+            <div id="preview"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <div>
+        <h2 id="confirm-title"></h2>
+        <p class="lead">No se puede deshacer y se quita de la landing.</p>
+        <form method="dialog" class="row-btns"><button class="btn btn-primary" value="no" autofocus>Cancelar</button><button class="btn btn-danger" value="yes">Sí, borrar</button></form>
+      </div>
+    </dialog>
+
+    <template id="card">
+      <article class="card">
+        <div class="art"><span class="chip"></span><img alt="" draggable="false" /></div>
+        <div class="body"><h3></h3><p></p></div>
+        <div class="actions"><button type="button" class="btn btn-dark" data-do="edit">Editar</button><button type="button" class="btn btn-danger" data-do="delete">Borrar</button></div>
+      </article>
+    </template>
+
+    <script>
+      import "../scripts/admin";
+    </script>
+  </body>
+</html>

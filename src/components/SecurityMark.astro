@@ -1,0 +1,12 @@
+---
+// Terminal prompt: a black screen with "$/" and a blinking cursor, as before running a command.
+const { class: cls } = Astro.props;
+---
+<svg class:list={["sec", cls]} viewBox="0 0 48 48" aria-hidden="true">
+  <rect x="3" y="6" width="42" height="36" rx="7" fill="#050505" style="stroke:#3BFF8A;stroke-width:2" />
+  <g fill="none" style="stroke:#3BFF8A;stroke-width:3">
+    <path d="M19 18.5c-1-1.5-2.5-2-4.5-2-2.8 0-4.5 1.4-4.5 3.6 0 4.8 9 2.6 9 7.6 0 2.3-1.9 3.8-4.7 3.8-2.2 0-3.9-.8-4.8-2.4M14.4 13v22" />
+    <path d="m30 15-6 18" />
+  </g>
+  <path class="cur" d="M32 33h7" fill="none" style="stroke:#3BFF8A;stroke-width:3.2" />
+</svg>

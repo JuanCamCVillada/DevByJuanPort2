@@ -5,3 +5,4 @@ backups
 .DS_Store
 dist
 .astro
+.firebase

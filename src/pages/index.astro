@@ -1,15 +1,19 @@
 ---
-import Bitacora from "../components/Bitacora.astro";
 import Contact from "../components/Contact.astro";
+import Experience from "../components/Experience.astro";
+import Footer from "../components/Footer.astro";
+import Interests from "../components/Interests.astro";
 import Loader from "../components/Loader.astro";
 import Scene from "../components/Scene.astro";
-import { list } from "../db";
 import Base from "../layouts/Base.astro";
-import { db } from "../lib/backend";
 ---
-<Base title="DEVBYJUAN — Portfolio">
+<Base title="Juan Camilo Correa Villada — Full Stack & AI Engineer" description="Full Stack & AI Engineer in Medellín. I build web, mobile and AI products, from requirements to production: WhatsApp AI agents, SaaS platforms and MCP tools.">
   <Loader />
-  <Scene projects={list(db, "proyectos", { drafts: false })} />
-  <Bitacora entries={list(db, "bitacora", { drafts: false })} />
+  <button type="button" class="lang" id="lang" aria-label="Ver en español">ES</button>
+  <script>import "../scripts/lang";</script>
+  <Scene />
+  <Experience />
+  <Interests />
   <Contact />
+  <Footer />
 </Base>
