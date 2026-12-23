@@ -2,7 +2,7 @@
 import { es } from "../src/lib/es";
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { fromRest, isUrl } from "../src/lib/projects";
+import { fromRest, isUrl, lighter } from "../src/lib/projects";
 
 test("the static site has the landing with three cards, and a panel hidden from search engines", () => {
   const home = readFileSync("dist/index.html", "utf8");
@@ -39,4 +39,9 @@ test("every Spanish translation still matches text on the page", async () => {
     .replaceAll("&amp;", "&").replaceAll("&#38;", "&").replaceAll("&#39;", "'").replace(/\s+/g, " ").replace(/\b20\d\d\b/g, "{y}");
   const missing = Object.keys(es).filter((k) => !html.includes(k.replace(/\b20\d\d\b/g, "{y}")));
   expect(missing).toEqual([]);
+});
+
+test("only untransformed Cloudinary images are rewritten", () => {
+  expect(lighter("https://res.cloudinary.com/x/image/upload/v1/a.png")).toBe("https://res.cloudinary.com/x/image/upload/f_auto,q_auto,c_limit,w_800/v1/a.png");
+  for (const same of ["https://res.cloudinary.com/x/image/upload/w_100/v1/a.png", "https://example.com/a.png"]) expect(lighter(same)).toBe(same);
 });

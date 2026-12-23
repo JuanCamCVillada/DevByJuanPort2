@@ -5,6 +5,9 @@ export type Project = { titulo: string; descripcion: string; enlace: string; ima
 /** Only http(s) may reach an href or an img src, whatever the database says. */
 export const isUrl = (v: unknown): v is string => typeof v === "string" && /^https?:\/\//i.test(v);
 
+/** Cloudinary resizes and compresses on the fly; originals weigh up to several MB. Other hosts are left as they are. */
+export const lighter = (url: string) => url.replace(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/, "$1f_auto,q_auto,c_limit,w_800/");
+
 /** Firestore REST `runQuery` answer -> published projects, newest first. */
 export function fromRest(rows: any[]): Project[] {
   return rows
@@ -13,7 +16,7 @@ export function fromRest(rows: any[]): Project[] {
       titulo: f.titulo?.stringValue ?? "",
       descripcion: f.descripcion?.stringValue ?? "",
       enlace: f.enlace?.stringValue ?? "",
-      imagen: f.imagen?.stringValue ?? "",
+      imagen: lighter(f.imagen?.stringValue ?? ""),
       publicado: f.publicado?.booleanValue === true,
       creado: Number(f.creado?.integerValue ?? 0),
     }))

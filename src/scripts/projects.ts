@@ -22,3 +22,6 @@ try {
   console.warn("Projects unavailable:", e);
 }
 await import("./landing.js");
+// the loader waits for this: cards in place and layout measured
+document.documentElement.dataset.ready = "";
+dispatchEvent(new Event("scene-ready"));

@@ -42,9 +42,13 @@ const tiles = layout.map((name, i) => ({
 </style>
 
 <script>
-  // stays long enough to be seen, and never longer than 5 s if something fails to load
+  // lifts only when the page behind is finished (images, fonts, cards, layout); never later than 6 s
   const done = () => document.getElementById("loader")!.classList.add("done");
-  const ready = () => setTimeout(done, Math.max(0, 900 - performance.now()));
-  if (document.readyState === "complete") ready(); else addEventListener("load", ready);
-  setTimeout(done, 5000);
+  const loaded = new Promise((ok) => (document.readyState === "complete" ? ok(0) : addEventListener("load", ok)));
+  const scene = new Promise((ok) => ("ready" in document.documentElement.dataset ? ok(0) : addEventListener("scene-ready", ok)));
+  Promise.all([loaded, scene, document.fonts.ready]).then(() =>
+    // two frames, so the last layout is already painted underneath
+    setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(done)), Math.max(0, 900 - performance.now())),
+  );
+  setTimeout(done, 6000);
 </script>

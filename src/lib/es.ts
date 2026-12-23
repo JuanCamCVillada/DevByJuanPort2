@@ -73,8 +73,8 @@ export const es: Record<string, string> = {
   "Social media": "Redes sociales",
   "I share what I build and what I learn as I go: short videos, code and notes.": "Comparto lo que construyo y lo que aprendo en el camino: videos cortos, código y notas.",
   "05 / Lab": "05 / Laboratorio",
-  "My lab and playground in Medellín, where I experiment with AI. We test on our own products, never on a client’s project.":
-    "Mi laboratorio y espacio de juego en Medellín, donde experimento con IA. Probamos en nuestros propios productos, nunca en el proyecto de un cliente.",
+  "My lab and playground in Medellín, where I experiment with AI and build projects that solve real pain points, because I’m always looking for things that can help others.":
+    "Mi laboratorio y espacio de juego en Medellín, donde experimento con IA y desarrollo proyectos que resuelvan dolores reales, porque siempre estoy buscando cosas que puedan servir a los demás.",
   "Visit wantalyze.com": "Visitar wantalyze.com",
   "Contact": "Contacto",
   "Let’s build the": "Construyamos la",

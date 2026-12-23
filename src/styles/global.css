@@ -459,3 +459,5 @@
   @media (min-width:1001px){.contact-intro{max-width:calc(100% - clamp(140px,17vw,300px) - 3vw)}}
   /* on phones a floating button covers the text, so it stays at the top of the page */
   @media (max-width:860px){.lang{position:absolute}}
+  /* leave room for the language button beside "MEDELLÍN, CO" */
+  @media (max-width:860px){.poster .top{padding-right:52px}}
